@@ -1,0 +1,11 @@
+{
+  "label": "CI Providers",
+  "position": 6,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "CI Providers",
+    "description": "Ready-to-use pipeline configuration for GitHub Actions, GitLab CI and Bitbucket Pipelines."
+  }
+}

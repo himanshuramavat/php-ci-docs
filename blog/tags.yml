@@ -1,0 +1,14 @@
+announcement:
+  label: Announcement
+  permalink: /announcement
+  description: Project announcements and news.
+
+release:
+  label: Release
+  permalink: /release
+  description: New php-ci image releases and notes.
+
+php:
+  label: PHP
+  permalink: /php
+  description: Posts about PHP versions and tooling.

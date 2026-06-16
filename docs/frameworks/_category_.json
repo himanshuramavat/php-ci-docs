@@ -1,0 +1,11 @@
+{
+  "label": "Frameworks",
+  "position": 5,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "Framework Guides",
+    "description": "How to use php-ci with TYPO3, Laravel and plain PHP projects."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "label": "PHP Versions",
+  "position": 4,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "Supported PHP Versions",
+    "description": "Per-version notes, image tags and support status for PHP 8.1 through 8.4."
+  }
+}

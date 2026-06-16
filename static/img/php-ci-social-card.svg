@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="php-ci social card">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M0 0h1200v630H0z"/>
+  <rect x="90" y="90" width="120" height="120" rx="28" fill="#4f46e5"/>
+  <path d="M124 120h30l22 22v16l-22 22h-30Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m139 150 9 9 17-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260" y="165" fill="#e6edf3" font-size="76" font-family="system-ui, sans-serif" font-weight="700">
+    php-ci
+  </text>
+  <text x="90" y="315" fill="#e6edf3" font-size="40" font-family="system-ui, sans-serif" font-weight="600">
+    Production-ready reusable PHP CI Docker image
+  </text>
+  <text x="90" y="370" fill="#768390" font-size="28" font-family="system-ui, sans-serif">
+    Built for TYPO3, Laravel and modern PHP projects.
+  </text>
+  <path d="M90 455h410l50-50h270" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="455" r="8" fill="#8b85ed"/>
+  <circle cx="500" cy="455" r="8" fill="#8b85ed"/>
+  <circle cx="550" cy="405" r="8" fill="#8b85ed"/>
+  <circle cx="820" cy="405" r="8" fill="#8b85ed"/>
+  <text x="90" y="560" fill="#768390" font-size="22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    PHP 8.1–8.4 • Composer 2 • GitHub Actions • GitLab CI
+  </text>
+</svg>
