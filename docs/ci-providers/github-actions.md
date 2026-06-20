@@ -148,3 +148,20 @@ jobs:
       - name: Tests
         run: ./vendor/bin/phpunit --coverage-text
 ```
+
+## Deploy jobs (`8.4-deploy`)
+
+Keep test jobs on the default image. Use the
+[deploy variant](../reference/deploy-variant.md) only when rsync or SSH is needed:
+
+```yaml
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/himanshuramavat/php-ci:8.4-deploy
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-dev --prefer-dist --optimize-autoloader
+      - run: rsync -avz --delete -e ssh ./public/ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/html/public/"
+```

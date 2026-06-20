@@ -131,3 +131,23 @@ jobs:
   in `composer.json`.
 - See the [Docker Tags reference](../reference/docker-tags.md) for the full tag
   strategy and pinning guidance.
+
+## Deploy to remote hosts
+
+For pipelines that rsync release artifacts over SSH, use the opt-in deploy image
+in a **separate job** — not the default test tag:
+
+```yaml
+deploy:production:
+  stage: deploy
+  image: himanshuramavat/php-ci:8.4-deploy
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+    - rsync -avz --delete -e ssh ./public/ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/html/public/"
+```
+
+Pin immutable deploy releases with `8.4-deploy-v<x.y.z>`. See the
+[Deploy Variant](../reference/deploy-variant.md) guide for GitHub Actions examples,
+SSH key setup, and when to use `:8.4` vs `:8.4-deploy`.

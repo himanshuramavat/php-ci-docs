@@ -13,6 +13,15 @@ All notable changes to the php-ci image are documented here. The project follows
 [Semantic Versioning](https://semver.org/) and the
 [Keep a Changelog](https://keepachangelog.com/) format.
 
+## [Unreleased]
+
+### Added
+
+- **`8.4-deploy` image variant** — opt-in deploy image with `rsync` and
+  `openssh-client` for TYPO3/PHP deploy pipelines. Published as rolling
+  `8.4-deploy` and immutable `8.4-deploy-v<x.y.z>` tags. Documented in the
+  [Deploy Variant](./deploy-variant.md) guide.
+
 ## [1.4.0] — 2026-05-20
 
 ### Added

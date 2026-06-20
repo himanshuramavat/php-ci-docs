@@ -127,3 +127,30 @@ If you prefer GHCR over Docker Hub:
 ```yaml
   image: ghcr.io/himanshuramavat/php-ci:8.3
 ```
+
+## Deploy stage (`8.4-deploy`)
+
+Use the [deploy variant](../reference/deploy-variant.md) for rsync/SSH deploy steps.
+Test and quality jobs should stay on `:8.4` or `:8.3`:
+
+```yaml
+stages:
+  - test
+  - deploy
+
+phpunit:
+  stage: test
+  image: himanshuramavat/php-ci:8.4
+  script:
+    - composer install --prefer-dist --no-interaction
+    - ./vendor/bin/phpunit
+
+deploy:production:
+  stage: deploy
+  image: himanshuramavat/php-ci:8.4-deploy
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+    - rsync -avz --delete -e ssh ./public/ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/html/public/"
+```

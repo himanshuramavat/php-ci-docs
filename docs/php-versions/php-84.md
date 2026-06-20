@@ -24,6 +24,7 @@ docker pull himanshuramavat/php-ci:8.4
 | Image tag | `himanshuramavat/php-ci:8.4` |
 | PHP branch | 8.4.x |
 | Status | **Active — newest** |
+| Deploy variant | `himanshuramavat/php-ci:8.4-deploy` — see [Deploy Variant](../reference/deploy-variant.md) |
 
 ## When to use it
 

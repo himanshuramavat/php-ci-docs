@@ -119,6 +119,11 @@ const VERSIONS: VersionRow[] = [
     status: activeStatus('Active — newest'),
   },
   {
+    version: 'PHP 8.4 deploy',
+    tag: 'himanshuramavat/php-ci:8.4-deploy',
+    status: activeStatus('Opt-in — rsync + SSH'),
+  },
+  {
     version: 'PHP 8.3',
     tag: 'himanshuramavat/php-ci:8.3 (:latest)',
     status: activeStatus('Active — recommended'),
@@ -166,6 +171,8 @@ function VersionsSection() {
         </div>
         <div className={styles.centerLink}>
           <Link to="/docs/reference/docker-tags">See all Docker tags →</Link>
+          {' · '}
+          <Link to="/docs/reference/deploy-variant">Deploy variant →</Link>
         </div>
       </div>
     </section>
@@ -185,7 +192,7 @@ function FrameworkSection() {
               <p>
                 Run unit and functional tests with SQLite, MySQL or PostgreSQL.
                 The database drivers and common prerequisites are already in the
-                image.
+                image. Use <code>:8.4-deploy</code> for rsync-based deploy jobs.
               </p>
               <Link
                 className="button button--outline button--primary"

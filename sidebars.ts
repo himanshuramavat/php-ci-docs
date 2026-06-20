@@ -47,6 +47,7 @@ const sidebars: SidebarsConfig = {
       link: {type: 'generated-index', slug: '/reference'},
       items: [
         'reference/docker-tags',
+        'reference/deploy-variant',
         'reference/included-tools',
         'reference/php-extensions',
         'reference/changelog',

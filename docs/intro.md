@@ -27,7 +27,8 @@ a single, version-pinned image that is already warm with the extensions, tools
 and configuration a typical PHP CI run needs.
 
 - **One image, every PHP version.** Pull `:8.1`, `:8.2`, `:8.3` or `:8.4` and run
-  the same job matrix everywhere.
+  the same job matrix everywhere. An opt-in `:8.4-deploy` tag adds rsync and SSH for
+  deploy stages.
 - **Fast cold starts.** Extensions and tools are baked in, so jobs spend time
   testing rather than installing.
 - **CI-provider agnostic.** The same image works on GitHub Actions, GitLab CI and
@@ -74,6 +75,8 @@ docker pull himanshuramavat/php-ci:8.4
 
 - **[Quick Start](./quick-start.md)** — run your first build in under a minute.
 - **[Installation](./installation.md)** — image variants, pinning and local usage.
+- **[Deploy Variant](./reference/deploy-variant.md)** — opt-in `8.4-deploy` image
+  with rsync and OpenSSH client.
 - **[GitHub Actions](./ci-providers/github-actions.md)** — copy-paste a working
   workflow.
 - **[TYPO3](./frameworks/typo3.md)** / **[Laravel](./frameworks/laravel.md)** —
