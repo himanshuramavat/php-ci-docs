@@ -2,9 +2,9 @@
 id: included-tools
 title: Included Tools
 sidebar_label: Included Tools
-sidebar_position: 2
-description: The CLI tools bundled in every php-ci image.
-keywords: [php-ci, tools, composer]
+sidebar_position: 3
+description: CLI tools in default php-ci images and the opt-in 8.4-deploy variant.
+keywords: [php-ci, tools, composer, rsync, deploy, php quality tools docker, phpstan docker]
 ---
 
 # Included Tools
@@ -28,6 +28,28 @@ The globally installed tools are a convenience for ad-hoc commands. For
 reproducible results, depend on the exact versions you want in your
 `composer.json` and call them via `./vendor/bin/phpunit`, `./vendor/bin/phpstan`,
 etc. — those override the global copies.
+:::
+
+## Deploy variant tools (`8.4-deploy`)
+
+The [deploy variant](./deploy-variant.md) adds two utilities on top of the default
+image. Use `:8.4-deploy` only in deploy jobs — keep `:8.4` for test and lint stages.
+
+| Tool | Command | Purpose |
+| --- | --- | --- |
+| rsync | `rsync` | Delta sync of build artifacts to remote hosts |
+| OpenSSH client | `ssh` / `scp` | Remote shell and transport for rsync (`-e ssh`) |
+
+```bash
+docker run --rm himanshuramavat/php-ci:8.4-deploy bash -c '
+  rsync --version
+  ssh -V
+'
+```
+
+:::info Node.js is not included
+Front-end asset builds (Vite, npm) still belong in a separate `node:lts` job. The
+deploy variant only adds file-transfer tooling on top of the PHP image.
 :::
 
 ## Verify what's installed

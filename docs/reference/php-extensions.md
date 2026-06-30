@@ -4,7 +4,7 @@ title: PHP Extensions
 sidebar_label: PHP Extensions
 sidebar_position: 3
 description: The PHP extensions compiled into every php-ci image and how to verify or extend them.
-keywords: [php-ci, php extensions, pdo_mysql, intl, gd, opcache, mbstring]
+keywords: [php-ci, php extensions, pdo_mysql, intl, gd, opcache, mbstring, pdo, zip, bcmath]
 ---
 
 # PHP Extensions

@@ -4,7 +4,7 @@ title: Quick Start
 sidebar_label: Quick Start
 sidebar_position: 2
 description: Run your first php-ci build in under a minute — pull the image, install dependencies and run PHPUnit.
-keywords: [php-ci, quick start, docker run, composer, phpunit]
+keywords: [php-ci, quick start, docker run, composer, phpunit, getting started php docker]
 slug: /quick-start
 ---
 

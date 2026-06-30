@@ -4,7 +4,7 @@ title: PHP 8.4
 sidebar_label: PHP 8.4
 sidebar_position: 4
 description: php-ci image tag, support status and usage notes for PHP 8.4 — the newest line.
-keywords: [php-ci, php 8.4, docker tag, property hooks, asymmetric visibility]
+keywords: [php-ci, php 8.4, docker tag, property hooks, asymmetric visibility, docker php 8.4]
 ---
 
 # PHP 8.4
@@ -24,6 +24,7 @@ docker pull himanshuramavat/php-ci:8.4
 | Image tag | `himanshuramavat/php-ci:8.4` |
 | PHP branch | 8.4.x |
 | Status | **Active — newest** |
+| Deploy variant | `himanshuramavat/php-ci:8.4-deploy` — see [Deploy Variant](../reference/deploy-variant.md) |
 
 ## When to use it
 

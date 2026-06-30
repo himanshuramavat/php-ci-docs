@@ -4,7 +4,7 @@ title: Contributing
 sidebar_label: Contributing
 sidebar_position: 1
 description: How to contribute to php-ci — reporting issues, proposing changes and submitting pull requests.
-keywords: [php-ci, contributing, pull request, issues, open source]
+keywords: [php-ci, contributing, pull request, issues, open source, php-ci community]
 ---
 
 # Contributing

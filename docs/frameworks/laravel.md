@@ -4,7 +4,7 @@ title: Laravel
 sidebar_label: Laravel
 sidebar_position: 2
 description: Run Laravel test suites in CI with php-ci — Pest or PHPUnit, with SQLite or MySQL.
-keywords: [php-ci, laravel, pest, phpunit, testing, ci, docker]
+keywords: [php-ci, laravel, pest, phpunit, testing, ci, docker, laravel docker testing, laravel phpunit docker]
 ---
 
 # Laravel

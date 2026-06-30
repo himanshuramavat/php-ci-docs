@@ -4,7 +4,7 @@ title: Installation
 sidebar_label: Installation
 sidebar_position: 3
 description: How to pull, pin and choose the right php-ci image variant for local development and CI.
-keywords: [php-ci, installation, docker pull, tags, pinning, digest]
+keywords: [php-ci, installation, docker pull, tags, pinning, digest, docker pull php, php docker image setup]
 slug: /installation
 ---
 
@@ -37,10 +37,13 @@ docker pull himanshuramavat/php-ci:8.4
 | Variant | Example tag | Use it for |
 | --- | --- | --- |
 | Base | `himanshuramavat/php-ci:8.3` | Generic PHP, Laravel, libraries |
+| Deploy (opt-in) | `himanshuramavat/php-ci:8.4-deploy` | rsync / SSH deploy pipelines (PHP 8.4) |
 | Rolling latest | `himanshuramavat/php-ci:latest` | Quick local experiments |
 
 The base image covers the vast majority of projects, including TYPO3 extension
-CI (functional tests can run against SQLite via `pdo_sqlite`). See the full tag
+CI (functional tests can run against SQLite via `pdo_sqlite`). The deploy variant
+adds `rsync` and `openssh-client` without bloating default tags — see
+[Deploy Variant](./reference/deploy-variant.md). See the full tag
 strategy in [Docker Tags](./reference/docker-tags.md).
 
 :::tip Pin in CI

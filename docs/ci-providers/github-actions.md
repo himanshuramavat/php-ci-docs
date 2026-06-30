@@ -4,7 +4,7 @@ title: GitHub Actions
 sidebar_label: GitHub Actions
 sidebar_position: 1
 description: Use php-ci as a container in GitHub Actions — basic, matrix and cached workflows.
-keywords: [php-ci, github actions, workflow, container, matrix, composer cache]
+keywords: [php-ci, github actions, workflow, container, matrix, composer cache, phpunit github actions docker, php workflow github]
 ---
 
 # GitHub Actions
@@ -147,4 +147,21 @@ jobs:
         run: ./vendor/bin/phpstan analyse src --level=6
       - name: Tests
         run: ./vendor/bin/phpunit --coverage-text
+```
+
+## Deploy jobs (`8.4-deploy`)
+
+Keep test jobs on the default image. Use the
+[deploy variant](../reference/deploy-variant.md) only when rsync or SSH is needed:
+
+```yaml
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/himanshuramavat/php-ci:8.4-deploy
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-dev --prefer-dist --optimize-autoloader
+      - run: rsync -avz --delete -e ssh ./public/ "${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/html/public/"
 ```

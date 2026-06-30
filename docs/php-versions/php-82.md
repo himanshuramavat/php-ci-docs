@@ -4,7 +4,7 @@ title: PHP 8.2
 sidebar_label: PHP 8.2
 sidebar_position: 2
 description: php-ci image tag, support status and usage notes for PHP 8.2.
-keywords: [php-ci, php 8.2, docker tag, readonly classes, dnf types]
+keywords: [php-ci, php 8.2, docker tag, readonly classes, dnf types, php 8.2 docker image]
 ---
 
 # PHP 8.2

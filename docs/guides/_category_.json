@@ -1,0 +1,11 @@
+{
+  "label": "Guides",
+  "position": 4,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "How-to Guides",
+    "description": "Practical guides for static analysis, coverage, migrations, troubleshooting and security with php-ci."
+  }
+}

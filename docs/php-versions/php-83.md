@@ -4,7 +4,7 @@ title: PHP 8.3
 sidebar_label: PHP 8.3
 sidebar_position: 3
 description: php-ci image tag, support status and usage notes for PHP 8.3 — the current default.
-keywords: [php-ci, php 8.3, docker tag, typed constants, json validate]
+keywords: [php-ci, php 8.3, docker tag, typed constants, json validate, docker php 8.3]
 ---
 
 # PHP 8.3

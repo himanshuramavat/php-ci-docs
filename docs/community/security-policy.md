@@ -4,7 +4,7 @@ title: Security Policy
 sidebar_label: Security Policy
 sidebar_position: 3
 description: How to report a security vulnerability in php-ci and what to expect.
-keywords: [php-ci, security, vulnerability, disclosure, CVE]
+keywords: [php-ci, security, vulnerability, disclosure, CVE, php docker security]
 ---
 
 import {FaCircleCheck, FaTriangleExclamation} from 'react-icons/fa6';

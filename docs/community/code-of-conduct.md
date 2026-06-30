@@ -4,7 +4,7 @@ title: Code of Conduct
 sidebar_label: Code of Conduct
 sidebar_position: 2
 description: The php-ci community Code of Conduct, based on the Contributor Covenant.
-keywords: [php-ci, code of conduct, contributor covenant, community]
+keywords: [php-ci, code of conduct, contributor covenant, community, open source community]
 ---
 
 # Code of Conduct

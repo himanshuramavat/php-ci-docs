@@ -4,7 +4,7 @@ title: Docker Tags
 sidebar_label: Docker Tags
 sidebar_position: 1
 description: The php-ci Docker tag matrix, registries, and the tagging convention.
-keywords: [php-ci, docker tags, image tags, ghcr, docker hub, latest]
+keywords: [php-ci, docker tags, image tags, ghcr, docker hub, latest, php docker image tags, docker pull php]
 ---
 
 # Docker Tags
@@ -17,11 +17,16 @@ what you're pulling.
 ```
 himanshuramavat/php-ci:<php-version>
 himanshuramavat/php-ci:<php-version>-v<x.y.z>
+himanshuramavat/php-ci:<php-version>-deploy
+himanshuramavat/php-ci:<php-version>-deploy-v<x.y.z>
 himanshuramavat/php-ci:latest
 ```
 
 - `<php-version>` — a PHP minor line: `8.1`, `8.2`, `8.3`, `8.4`.
 - `<php>-v<x.y.z>` — immutable release tag for reproducible pinning.
+- `<php>-deploy` — opt-in deploy variant (currently **8.4-deploy** only) with
+  `rsync` and `openssh-client`. See [Deploy Variant](./deploy-variant.md).
+- `<php>-deploy-v<x.y.z>` — immutable deploy release tag.
 - `latest` — moving alias for the highest PHP version published (currently **8.4**).
 
 ## Base variant matrix
@@ -33,6 +38,18 @@ himanshuramavat/php-ci:latest
 | `himanshuramavat/php-ci:8.3` | 8.3.x | Active — recommended |
 | `himanshuramavat/php-ci:8.2` | 8.2.x | Security fixes only |
 | `himanshuramavat/php-ci:8.1` | 8.1.x | Security fixes only |
+
+## Deploy variant
+
+Opt-in image for pipelines that rsync or SSH artifacts to remote hosts. Same PHP
+stack as the base tag, plus deploy utilities. **Not** included in default tags.
+
+| Image tag | PHP version | Extra tools | Status |
+| --- | --- | --- | --- |
+| `himanshuramavat/php-ci:8.4-deploy` | 8.4.x | `rsync`, `openssh-client` | Active |
+
+Immutable deploy pins: `8.4-deploy-v<x.y.z>`. Full guide:
+[Deploy Variant](./deploy-variant.md).
 
 ## Registries
 
@@ -58,6 +75,7 @@ docker pull ghcr.io/himanshuramavat/php-ci:8.3
 | Longest support runway | `:8.4` |
 | Legacy compatibility check | `:8.1` |
 | Quick local experiment | `:latest` |
+| Deploy over SSH / rsync (PHP 8.4) | `:8.4-deploy` |
 
 :::warning Don't use `:latest` in CI
 `:latest` moves to a new PHP line over time. Pin a concrete tag (`:8.3`) — or a

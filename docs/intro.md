@@ -4,7 +4,7 @@ title: Introduction
 sidebar_label: Introduction
 sidebar_position: 1
 description: What php-ci is, why it exists, and how to get started with the reusable PHP CI/CD Docker image.
-keywords: [php-ci, docker, php, ci, cd, composer, phpunit, typo3, laravel]
+keywords: [php-ci, docker, php, ci, cd, composer, phpunit, typo3, laravel, php docker container, ci/cd pipeline]
 slug: /intro
 ---
 
@@ -16,9 +16,6 @@ extensions and system libraries commonly needed to test **TYPO3** extensions and
 **Laravel** applications — so your CI configuration stays a few lines long
 instead of dozens.
 
-> **Production-ready reusable PHP CI Docker image.** Built for TYPO3, Laravel and
-> modern PHP projects.
-
 ## Why php-ci?
 
 Most teams end up copying a long `apt-get install` + `docker-php-ext-install`
@@ -27,7 +24,8 @@ a single, version-pinned image that is already warm with the extensions, tools
 and configuration a typical PHP CI run needs.
 
 - **One image, every PHP version.** Pull `:8.1`, `:8.2`, `:8.3` or `:8.4` and run
-  the same job matrix everywhere.
+  the same job matrix everywhere. An opt-in `:8.4-deploy` tag adds rsync and SSH for
+  deploy stages.
 - **Fast cold starts.** Extensions and tools are baked in, so jobs spend time
   testing rather than installing.
 - **CI-provider agnostic.** The same image works on GitHub Actions, GitLab CI and
@@ -74,8 +72,12 @@ docker pull himanshuramavat/php-ci:8.4
 
 - **[Quick Start](./quick-start.md)** — run your first build in under a minute.
 - **[Installation](./installation.md)** — image variants, pinning and local usage.
+- **[Deploy Variant](./reference/deploy-variant.md)** — opt-in `8.4-deploy` image
+  with rsync and OpenSSH client.
 - **[GitHub Actions](./ci-providers/github-actions.md)** — copy-paste a working
   workflow.
+- **[Guides](./guides/phpstan.md)** — PHPStan, code coverage, migration from
+  setup-php, troubleshooting, and security.
 - **[TYPO3](./frameworks/typo3.md)** / **[Laravel](./frameworks/laravel.md)** —
   framework-specific recipes.
 
