@@ -4,7 +4,7 @@ title: PHP 8.1
 sidebar_label: PHP 8.1
 sidebar_position: 1
 description: php-ci image tag, support status and usage notes for PHP 8.1.
-keywords: [php-ci, php 8.1, docker tag, enums, fibers]
+keywords: [php-ci, php 8.1, docker tag, enums, fibers, php 8.1 docker image]
 ---
 
 # PHP 8.1

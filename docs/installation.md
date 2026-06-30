@@ -4,7 +4,7 @@ title: Installation
 sidebar_label: Installation
 sidebar_position: 3
 description: How to pull, pin and choose the right php-ci image variant for local development and CI.
-keywords: [php-ci, installation, docker pull, tags, pinning, digest]
+keywords: [php-ci, installation, docker pull, tags, pinning, digest, docker pull php, php docker image setup]
 slug: /installation
 ---
 

@@ -4,7 +4,7 @@ title: Changelog
 sidebar_label: Changelog
 sidebar_position: 4
 description: Release history for the php-ci Docker image.
-keywords: [php-ci, changelog, releases, versions]
+keywords: [php-ci, changelog, releases, versions, php-ci releases, php docker image versions]
 ---
 
 # Changelog
@@ -15,14 +15,25 @@ All notable changes to the php-ci image are documented here. The project follows
 
 ## [Unreleased]
 
+- (none)
+
+## [1.5.0] — 2026-06-27
+
 ### Added
 
 - **`8.4-deploy` image variant** — opt-in deploy image with `rsync` and
   `openssh-client` for TYPO3/PHP deploy pipelines. Published as rolling
   `8.4-deploy` and immutable `8.4-deploy-v<x.y.z>` tags. Documented in the
   [Deploy Variant](./deploy-variant.md) guide.
+- Expanded project documentation with architecture, CI workflow, and context
+  notes.
 
-## [1.4.0] — 2026-05-20
+### Changed
+
+- Composer was bumped from 2.8 to 2.10 in the Docker image.
+- GitHub Actions dependencies were refreshed.
+
+## [1.4.0] — 2026-06-11
 
 ### Added
 - **PHP 8.4 images** — `:8.4` tag is now published.
@@ -42,7 +53,7 @@ All notable changes to the php-ci image are documented here. The project follows
 - TYPO3 functional tests on SQLite are unaffected; MySQL users should confirm the
   `8.0` service image still matches their expectations.
 
-## [1.3.0] — 2026-02-10
+## [1.3.0] — 2026-06-08
 
 ### Added
 - `:8.3` tag.
@@ -71,6 +82,7 @@ All notable changes to the php-ci image are documented here. The project follows
 - First public release with `:8.1` and `:latest` tags.
 - PHP 8.1 CLI, Composer 2, and core extensions.
 
+[1.5.0]: https://github.com/himanshuramavat/php-ci/releases/tag/v1.5.0
 [1.4.0]: https://github.com/himanshuramavat/php-ci/releases/tag/v1.4.0
 [1.3.0]: https://github.com/himanshuramavat/php-ci/releases/tag/v1.3.0
 [1.2.0]: https://github.com/himanshuramavat/php-ci/releases/tag/v1.2.0

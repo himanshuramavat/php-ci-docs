@@ -4,7 +4,7 @@ title: Included Tools
 sidebar_label: Included Tools
 sidebar_position: 3
 description: CLI tools in default php-ci images and the opt-in 8.4-deploy variant.
-keywords: [php-ci, tools, composer, rsync, deploy]
+keywords: [php-ci, tools, composer, rsync, deploy, php quality tools docker, phpstan docker]
 ---
 
 # Included Tools

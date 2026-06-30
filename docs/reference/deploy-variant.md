@@ -4,7 +4,7 @@ title: Deploy Variant (8.4-deploy)
 sidebar_label: Deploy Variant
 sidebar_position: 2
 description: Opt-in php-ci image with rsync and OpenSSH client for TYPO3 and PHP deploy pipelines.
-keywords: [php-ci, deploy, rsync, openssh, typo3, 8.4-deploy, ssh]
+keywords: [php-ci, deploy, rsync, openssh, typo3, 8.4-deploy, ssh, php deploy docker]
 ---
 
 # Deploy Variant (`8.4-deploy`)

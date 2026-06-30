@@ -4,7 +4,7 @@ title: GitLab CI
 sidebar_label: GitLab CI
 sidebar_position: 2
 description: Use php-ci as the image in GitLab CI/CD pipelines — basic, matrix, cached and service examples.
-keywords: [php-ci, gitlab ci, .gitlab-ci.yml, image, parallel matrix, services]
+keywords: [php-ci, gitlab ci, .gitlab-ci.yml, image, parallel matrix, services, php gitlab ci docker, .gitlab-ci.yml php]
 ---
 
 # GitLab CI

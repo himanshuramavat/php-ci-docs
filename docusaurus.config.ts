@@ -1,10 +1,23 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {applySitemapPriorities, filterSitemapItems} from './src/seo/sitemap';
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  jsonLdScript,
+} from './src/seo/structuredData';
+
+const SITE_ORIGIN = 'https://himanshuramavat.github.io/php-ci-docs';
+
+const GLOBAL_KEYWORDS =
+  'php docker image, php ci docker, docker php 8.3, phpunit docker container, composer docker image, php github actions docker, php gitlab ci docker, laravel docker testing, typo3 docker ci, php cd pipeline, docker image for php testing, phpunit github actions, phpstan docker, php code quality tools, reusable docker image php, php testing framework docker, bitbucket pipelines php docker, php continuous integration';
 
 const config: Config = {
+  // Short site name — used as the suffix on doc/blog titles (e.g. "Introduction | php-ci").
   title: 'php-ci',
-  tagline: 'Production-ready reusable PHP CI Docker image',
+  tagline:
+    'Reusable Docker image for PHP CI/CD — PHP 8.1–8.4, Composer 2, and PHPUnit.',
   favicon: 'img/favicon.svg',
 
   // Production deployment target (GitHub Pages).
@@ -17,6 +30,19 @@ const config: Config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
+
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: jsonLdScript(buildOrganizationSchema()),
+    },
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: jsonLdScript(buildWebSiteSchema()),
+    },
+  ],
 
   // Mermaid diagram support.
   markdown: {
@@ -75,9 +101,16 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
         sitemap: {
+          lastmod: 'date',
           changefreq: 'weekly',
           priority: 0.5,
           filename: 'sitemap.xml',
+          ignorePatterns: ['/tags/**', '/blog/archive/**', '/search'],
+          createSitemapItems: async (params) => {
+            const {defaultCreateSitemapItems, ...rest} = params;
+            const items = await defaultCreateSitemapItems(rest);
+            return applySitemapPriorities(filterSitemapItems(items));
+          },
         },
       } satisfies Preset.Options,
     ],
@@ -87,29 +120,21 @@ const config: Config = {
     image: 'img/php-ci-social-card.svg',
     metadata: [
       {
-        name: 'description',
-        content:
-          'php-ci is a reusable Docker image for CI/CD pipelines supporting PHP 8.1–8.4 with Composer 2, PHPUnit and TYPO3 testing tools pre-installed.',
-      },
-      {
         name: 'keywords',
-        content:
-          'php, ci, cd, docker, composer, phpunit, typo3, laravel, github actions, gitlab ci, bitbucket pipelines',
+        content: GLOBAL_KEYWORDS,
       },
       {name: 'twitter:card', content: 'summary_large_image'},
-      {name: 'twitter:title', content: 'php-ci — reusable PHP CI Docker image'},
+      {name: 'twitter:site', content: '@himanshuramavat'},
+      {property: 'og:site_name', content: 'php-ci Documentation'},
       {
-        name: 'twitter:description',
-        content:
-          'Production-ready reusable PHP CI Docker image. Built for TYPO3, Laravel and modern PHP projects.',
+        property: 'og:image',
+        content: `${SITE_ORIGIN}/img/php-ci-social-card.svg`,
       },
-      {property: 'og:type', content: 'website'},
-      {property: 'og:title', content: 'php-ci — reusable PHP CI Docker image'},
       {
-        property: 'og:description',
-        content:
-          'Production-ready reusable PHP CI Docker image. Built for TYPO3, Laravel and modern PHP projects.',
+        property: 'og:image:alt',
+        content: 'php-ci - Reusable PHP CI Docker Image',
       },
+      {property: 'og:locale', content: 'en_US'},
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -130,6 +155,7 @@ const config: Config = {
           label: 'Docs',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
+        {to: '/docs/guides', label: 'Guides', position: 'left'},
         {
           to: '/docs/reference/docker-tags',
           label: 'Docker Tags',
@@ -157,6 +183,16 @@ const config: Config = {
             {label: 'Quick Start', to: '/docs/quick-start'},
             {label: 'Installation', to: '/docs/installation'},
             {label: 'Docker Tags', to: '/docs/reference/docker-tags'},
+          ],
+        },
+        {
+          title: 'Guides',
+          items: [
+            {label: 'PHPStan', to: '/docs/guides/phpstan'},
+            {label: 'Code Coverage', to: '/docs/guides/code-coverage'},
+            {label: 'Migrate from setup-php', to: '/docs/guides/migrate-from-setup-php'},
+            {label: 'Troubleshooting', to: '/docs/guides/troubleshooting'},
+            {label: 'Security', to: '/docs/guides/security'},
           ],
         },
         {

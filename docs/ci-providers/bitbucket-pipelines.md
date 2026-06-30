@@ -4,7 +4,7 @@ title: Bitbucket Pipelines
 sidebar_label: Bitbucket Pipelines
 sidebar_position: 3
 description: Use php-ci as the image in Bitbucket Pipelines — basic, matrix-style, cached and service examples.
-keywords: [php-ci, bitbucket pipelines, bitbucket-pipelines.yml, image, caches, services]
+keywords: [php-ci, bitbucket pipelines, bitbucket-pipelines.yml, image, caches, services, bitbucket pipelines php docker]
 ---
 
 # Bitbucket Pipelines

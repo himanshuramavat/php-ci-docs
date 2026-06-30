@@ -9,6 +9,19 @@ const sidebars: SidebarsConfig = {
   docsSidebar: [
     'intro',
     'quick-start',
+    {
+      type: 'category',
+      label: 'Guides',
+      link: {type: 'generated-index', slug: '/guides'},
+      items: [
+        'guides/phpstan',
+        'guides/code-coverage',
+        'guides/multi-stage-builds',
+        'guides/migrate-from-setup-php',
+        'guides/troubleshooting',
+        'guides/security',
+      ],
+    },
     'installation',
     {
       type: 'category',

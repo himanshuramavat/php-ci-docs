@@ -10,23 +10,52 @@
 }
 
 .heroTitle {
-  font-size: 3.5rem;
+  font-size: 4rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  line-height: 1.05;
+}
+
+.heroEyebrow {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
   margin-bottom: 0.5rem;
 }
 
-.heroTagline {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  color: var(--ifm-color-primary);
+.heroLead {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--ifm-font-color-base);
+  max-width: 42rem;
+  margin: 0 auto 1.25rem;
 }
 
-.heroSubtitle {
-  font-size: 1.1rem;
-  color: var(--ifm-color-emphasis-700);
-  margin-bottom: 1.75rem;
+.heroLead code {
+  font-size: 0.92em;
+}
+
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+.heroPills li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-color-emphasis-800);
+  background: var(--ifm-background-surface-color);
 }
 
 .buttons {
@@ -116,27 +145,123 @@
   font-weight: 600;
 }
 
+.ctaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ctaCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-color);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ctaCard:hover {
+  border-color: var(--ifm-color-primary);
+  text-decoration: none;
+  color: inherit;
+  transform: translateY(-2px);
+}
+
+.ctaCard strong {
+  font-size: 1.05rem;
+}
+
+.ctaCard span {
+  font-size: 0.92rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.5;
+}
+
 /* Versions table */
 .versionTable {
   width: 100%;
-  display: table;
+  max-width: 720px;
   margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .versionTable th,
 .versionTable td {
   text-align: left;
+  padding: 0.85rem 1.1rem;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.versionTable thead th {
+  background: var(--ifm-background-surface-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.versionTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.versionTable tbody tr:nth-child(even) {
+  background: var(--ifm-background-surface-color);
+}
+
+.versionTable td code {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+/* Framework + community card grids */
+.frameworkGrid,
+.communityGrid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.frameworkGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.communityGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* Framework + community cards */
 .frameworkCard,
 .communityCard {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   padding: 2rem;
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 14px;
   background: var(--ifm-background-color);
-  margin-bottom: 1.5rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.frameworkCard:hover,
+.communityCard:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+}
+
+.frameworkCard a.button {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .frameworkCard p,
@@ -180,11 +305,43 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+/* Tablet: community drops from 3 to 2 columns */
+@media (max-width: 996px) {
+  .communityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .heroTitle {
-    font-size: 2.5rem;
+    font-size: 2.75rem;
   }
-  .heroTagline {
-    font-size: 1.25rem;
+  .heroLead {
+    font-size: 1.05rem;
+  }
+  .ctaGrid,
+  .frameworkGrid,
+  .communityGrid {
+    grid-template-columns: 1fr;
+  }
+  .frameworkCard,
+  .communityCard {
+    padding: 1.5rem;
+  }
+
+  /* Let the table fit narrow screens instead of clipping columns */
+  .versionTable th,
+  .versionTable td {
+    padding: 0.6rem 0.7rem;
+  }
+  .versionTable td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 0.78rem;
+  }
+  .statusActive,
+  .statusSecurity {
+    white-space: normal;
   }
 }

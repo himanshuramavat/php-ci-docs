@@ -4,7 +4,7 @@ title: Generic PHP
 sidebar_label: Generic PHP
 sidebar_position: 3
 description: Use php-ci for libraries and plain PHP projects — PHPUnit, static analysis and coding standards.
-keywords: [php-ci, php library, phpunit, phpstan, php_codesniffer, composer]
+keywords: [php-ci, php library, phpunit, phpstan, php_codesniffer, composer, php static analysis docker]
 ---
 
 # Generic PHP

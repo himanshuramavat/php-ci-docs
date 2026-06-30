@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himanshuramavat.github.io/php-ci-docs/sitemap.xml
+
+Disallow: /search

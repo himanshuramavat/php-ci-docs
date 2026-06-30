@@ -4,7 +4,7 @@ title: GitHub Actions
 sidebar_label: GitHub Actions
 sidebar_position: 1
 description: Use php-ci as a container in GitHub Actions — basic, matrix and cached workflows.
-keywords: [php-ci, github actions, workflow, container, matrix, composer cache]
+keywords: [php-ci, github actions, workflow, container, matrix, composer cache, phpunit github actions docker, php workflow github]
 ---
 
 # GitHub Actions

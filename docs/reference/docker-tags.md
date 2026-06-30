@@ -4,7 +4,7 @@ title: Docker Tags
 sidebar_label: Docker Tags
 sidebar_position: 1
 description: The php-ci Docker tag matrix, registries, and the tagging convention.
-keywords: [php-ci, docker tags, image tags, ghcr, docker hub, latest]
+keywords: [php-ci, docker tags, image tags, ghcr, docker hub, latest, php docker image tags, docker pull php]
 ---
 
 # Docker Tags

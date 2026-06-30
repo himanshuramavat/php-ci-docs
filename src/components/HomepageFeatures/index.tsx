@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import type {IconType} from 'react-icons';
+import Link from '@docusaurus/Link';
 import {SiPhp, SiComposer, SiGithubactions, SiTypo3} from 'react-icons/si';
 import {FaGears, FaFlaskVial} from 'react-icons/fa6';
 import clsx from 'clsx';
@@ -54,8 +55,8 @@ const FeatureList: FeatureItem[] = [
     color: '#2088FF',
     description: (
       <>
-        Drop it in as a job <code>container</code> — no <code>setup-php</code>{' '}
-        step. Works identically on GitLab CI and Bitbucket Pipelines.
+        Use as a job <code>container</code> — no <code>setup-php</code> step.{' '}
+        <Link to="/docs/guides/migrate-from-setup-php">Migrating from setup-php?</Link>
       </>
     ),
   },
@@ -76,8 +77,9 @@ const FeatureList: FeatureItem[] = [
     color: 'var(--ifm-color-primary)',
     description: (
       <>
-        Install project-level QA tools (PHPUnit, PHPStan, etc.) via Composer and
-        run them from <code>./vendor/bin</code> for reproducible pipelines.
+        Install PHPUnit, PHPStan and friends via Composer, then run{' '}
+        <code>./vendor/bin/*</code>. See the{' '}
+        <Link to="/docs/guides/phpstan">PHPStan guide</Link> to get started.
       </>
     ),
   },

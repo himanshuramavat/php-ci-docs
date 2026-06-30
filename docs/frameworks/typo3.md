@@ -4,7 +4,7 @@ title: TYPO3
 sidebar_label: TYPO3
 sidebar_position: 1
 description: Run TYPO3 unit and functional tests in CI with php-ci.
-keywords: [php-ci, typo3, functional tests, testing-framework, ci, docker]
+keywords: [php-ci, typo3, functional tests, testing-framework, ci, docker, typo3 docker testing, typo3 testing-framework docker]
 ---
 
 # TYPO3

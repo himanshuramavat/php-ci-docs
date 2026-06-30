@@ -4,7 +4,7 @@ title: Introduction
 sidebar_label: Introduction
 sidebar_position: 1
 description: What php-ci is, why it exists, and how to get started with the reusable PHP CI/CD Docker image.
-keywords: [php-ci, docker, php, ci, cd, composer, phpunit, typo3, laravel]
+keywords: [php-ci, docker, php, ci, cd, composer, phpunit, typo3, laravel, php docker container, ci/cd pipeline]
 slug: /intro
 ---
 
@@ -15,9 +15,6 @@ build pipelines. It bundles **PHP 8.1 through 8.4**, **Composer 2**, and the PHP
 extensions and system libraries commonly needed to test **TYPO3** extensions and
 **Laravel** applications — so your CI configuration stays a few lines long
 instead of dozens.
-
-> **Production-ready reusable PHP CI Docker image.** Built for TYPO3, Laravel and
-> modern PHP projects.
 
 ## Why php-ci?
 
@@ -79,6 +76,8 @@ docker pull himanshuramavat/php-ci:8.4
   with rsync and OpenSSH client.
 - **[GitHub Actions](./ci-providers/github-actions.md)** — copy-paste a working
   workflow.
+- **[Guides](./guides/phpstan.md)** — PHPStan, code coverage, migration from
+  setup-php, troubleshooting, and security.
 - **[TYPO3](./frameworks/typo3.md)** / **[Laravel](./frameworks/laravel.md)** —
   framework-specific recipes.
 
